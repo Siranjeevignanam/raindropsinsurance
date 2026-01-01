@@ -1,0 +1,23 @@
+<h2 class="mb-4">Available Insurance Plans</h2>
+
+<div *ngIf="loading" class="text-center">
+  <div class="spinner-border text-primary"></div>
+</div>
+
+<div class="row" *ngIf="!loading">
+  <div class="col-md-6 mb-4" *ngFor="let plan of plans">
+    <div class="card h-100 shadow">
+      <div class="card-body">
+        <h5 class="card-title">{{ plan.planName }}</h5>
+        <p class="card-text">{{ plan.description }}</p>
+        <p><strong>Base Amount:</strong> ₹{{ plan.baseAmt }}</p>
+        <p><strong>Validity:</strong> {{ plan.validity }} days</p>
+      </div>
+      <div class="card-footer text-end">
+        <button type="button" class="btn btn-success" (click)="buyNow(plan.planId)">
+          Buy Now
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

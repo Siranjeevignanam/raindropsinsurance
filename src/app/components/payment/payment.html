@@ -1,0 +1,65 @@
+<div class="container mt-5" *ngIf="bookingData">
+
+  <h2 class="text-center mb-4">Payment Details</h2>
+
+  <!-- Plan Summary -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">{{ bookingData.planName }}</h5>
+      <p class="card-text">
+        Validity: {{ bookingData.validity }} days <br>
+        Premium Amount: ₹{{ bookingData.premiumAmt }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Payment Form -->
+  <form #paymentForm="ngForm" (ngSubmit)="payNow()" class="w-50 mx-auto">
+
+    <!-- Payment Mode -->
+    <div class="mb-3">
+      <label class="form-label">Payment Mode</label>
+      <select class="form-control"
+              required
+              name="paymentMode"
+              [(ngModel)]="paymentMode">
+        <option value="">Select</option>
+        <option value="credit card">Credit Card</option>
+        <option value="debit card">Debit Card</option>
+      </select>
+    </div>
+
+    <!-- Card Number -->
+    <div class="mb-3">
+      <label class="form-label">Card Number</label>
+      <input type="text"
+             class="form-control"
+             placeholder="XXXX-XXXX-XXXX"
+             required
+             minlength="16"
+             maxlength="19"
+             name="cardNumber"
+             [(ngModel)]="cardNumber">
+    </div>
+
+    <!-- Payment Frequency -->
+    <div class="mb-3">
+      <label class="form-label">Payment Frequency</label>
+      <select class="form-control"
+              name="paymentFreq"
+              [(ngModel)]="paymentFreq">
+        <option value="yearly">Yearly</option>
+        <option value="half-yearly">Half Yearly</option>
+      </select>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit"
+            class="btn btn-success w-100"
+            [disabled]="paymentForm.invalid">
+      Pay ₹{{ bookingData.premiumAmt }}
+    </button>
+
+  </form>
+
+</div>

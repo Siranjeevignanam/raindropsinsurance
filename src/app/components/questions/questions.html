@@ -1,0 +1,28 @@
+<h2>{{ plan?.planName }}</h2>
+
+<label>Age:</label>
+<input type="number" [(ngModel)]="age" (change)="calculatePremium()" />
+
+<label>Annual Income:</label>
+<input type="number" [(ngModel)]="income" (change)="calculatePremium()" />
+
+<label>
+  <input type="checkbox" [(ngModel)]="disease" (change)="calculatePremium()" />
+  Existing Disease
+</label>
+
+<label>
+  <input type="checkbox" [(ngModel)]="smoker" (change)="calculatePremium()" />
+  Smoker
+</label>
+
+<h3 *ngIf="premiumAmount > 0">
+  Premium: ₹{{ premiumAmount }}
+</h3>
+
+<button
+  type="button"
+  [disabled]="premiumAmount === 0"
+  (click)="proceedToPayment()">
+  Proceed to Payment
+</button>

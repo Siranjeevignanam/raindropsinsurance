@@ -1,0 +1,44 @@
+{
+  "plans": [
+    {
+      "planId": 1,
+      "planName": "Care Life Plan",
+      "description": "The Care Life Plan safeguards you from unforeseen circumstances by providing instant coverage with no waiting period. Emergency services such as immediate ambulance, specialist consultation and complete assistance are its major features.",
+      "baseAmt": 2500,
+      "validity": 15,
+      "id": "5e4b"
+    },
+    {
+      "planId": 2,
+      "planName": "Good Health Plan",
+      "description": "The Good Health Plan is our best selling plan. Facilities like Air Ambulance and Buy Now and Pay Later options make it a stand out in the industry.",
+      "baseAmt": 2500,
+      "validity": 30,
+      "id": "45ba"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "cce8",
+      "age": 23,
+      "planId": 2,
+      "planName": "Good Health Plan",
+      "validity": 30,
+      "premiumAmt": 2500,
+      "paymentMode": "credit card",
+      "cardNumber": "9999999999999999",
+      "paymentFreq": "yearly"
+    },
+    {
+      "id": "ec9c",
+      "age": 34,
+      "planId": 1,
+      "planName": "Care Life Plan",
+      "validity": 15,
+      "premiumAmt": 2500,
+      "paymentMode": "debit card",
+      "cardNumber": "1234567812345678",
+      "paymentFreq": "yearly"
+    }
+  ]
+}
